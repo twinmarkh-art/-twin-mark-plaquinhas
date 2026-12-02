@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#14062b">
+<title>Twin Mark · Pix</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;800;900&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg1:#14062b; --bg2:#2a0d5c; --violet:#8b5cf6; --violet2:#a855f7; --lilac:#d8b4fe;
+    --pink:#e879f9; --ink:#f5f0ff; --muted:#bfb0dd; --card:rgba(255,255,255,.07); --line:rgba(255,255,255,.14);
+    --ok:#22c55e;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;min-height:100%}
+  body{
+    background:radial-gradient(120% 80% at 50% 0%, var(--bg2) 0%, var(--bg1) 60%) fixed, var(--bg1);
+    color:var(--ink); font:16px/1.45 Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+    overflow-x:hidden; display:flex; justify-content:center; padding:28px 16px 40px;
+  }
+
+  /* fundo animado */
+  .blob{position:fixed;border-radius:50%;filter:blur(60px);opacity:.55;z-index:0;pointer-events:none}
+  .b1{width:320px;height:320px;background:var(--violet);top:-80px;left:-90px;animation:float1 14s ease-in-out infinite}
+  .b2{width:280px;height:280px;background:var(--pink);bottom:-60px;right:-80px;opacity:.35;animation:float2 17s ease-in-out infinite}
+  .b3{width:200px;height:200px;background:#6d28d9;top:45%;left:60%;opacity:.4;animation:float1 20s ease-in-out infinite reverse}
+  @keyframes float1{0%,100%{transform:translate(0,0) scale(1)}50%{transform:translate(60px,40px) scale(1.15)}}
+  @keyframes float2{0%,100%{transform:translate(0,0) scale(1)}50%{transform:translate(-50px,-60px) scale(1.1)}}
+  .stars{position:fixed;inset:0;z-index:0;pointer-events:none}
+  .stars i{position:absolute;width:2px;height:2px;border-radius:50%;background:#fff;opacity:0;animation:tw 4s ease-in-out infinite}
+  @keyframes tw{0%,100%{opacity:0}50%{opacity:.8}}
+
+  /* abertura */
+  .intro{position:fixed;inset:0;z-index:20;display:grid;place-items:center;background:var(--bg1);
+    animation:introOut .6s ease 1.5s forwards}
+  .intro .logo{font-weight:900;font-size:44px;letter-spacing:.08em;
+    background:linear-gradient(90deg,var(--lilac),var(--violet2),var(--pink),var(--lilac));background-size:300% 100%;
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+    animation:logoIn .9s cubic-bezier(.2,.9,.3,1.2) both, shine 2s linear infinite}
+  .intro .bar{width:0;height:3px;margin:14px auto 0;border-radius:3px;background:linear-gradient(90deg,var(--violet),var(--pink));animation:bar 1.2s ease .3s forwards}
+  @keyframes logoIn{from{opacity:0;transform:scale(.6) translateY(20px);filter:blur(8px)}to{opacity:1;transform:none;filter:none}}
+  @keyframes bar{to{width:140px}}
+  @keyframes introOut{to{opacity:0;visibility:hidden;transform:scale(1.08)}}
+  @keyframes shine{to{background-position:300% 0}}
+
+  /* conteúdo */
+  main{position:relative;z-index:1;width:100%;max-width:420px}
+  .in{opacity:0;transform:translateY(24px);animation:up .7s cubic-bezier(.2,.8,.2,1) forwards}
+  .d1{animation-delay:1.7s}.d2{animation-delay:1.85s}.d3{animation-delay:2s}.d4{animation-delay:2.15s}.d5{animation-delay:2.3s}
+  @keyframes up{to{opacity:1;transform:none}}
+
+  header{text-align:center;margin-bottom:22px}
+  .brand{font-weight:900;font-size:34px;letter-spacing:.06em;margin:0;
+    background:linear-gradient(90deg,#fff,var(--lilac),var(--pink),#fff);background-size:300% 100%;
+    -webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 6s linear infinite}
+  .tag{display:inline-flex;align-items:center;gap:8px;margin-top:8px;padding:6px 12px;border-radius:999px;
+    background:rgba(139,92,246,.18);border:1px solid rgba(216,180,254,.3);font-size:13px;font-weight:600;color:var(--lilac)}
+  .tag svg{width:16px;height:16px}
+
+  .card{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:22px 18px;
+    backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 20px 60px rgba(10,0,30,.45)}
+
+  .copy{position:relative;overflow:hidden;width:100%;border:0;border-radius:16px;padding:19px 16px;cursor:pointer;
+    font:800 19px Inter,system-ui,sans-serif;color:#fff;letter-spacing:.01em;
+    background:linear-gradient(135deg,var(--violet),var(--violet2) 55%,var(--pink));
+    box-shadow:0 10px 30px rgba(168,85,247,.45);animation:pulse 2.4s ease-in-out 2.6s infinite;transition:transform .15s}
+  .copy:active{transform:scale(.97)}
+  .copy::after{content:"";position:absolute;top:0;left:-60%;width:40%;height:100%;
+    background:linear-gradient(100deg,transparent,rgba(255,255,255,.45),transparent);animation:sweep 3s ease-in-out 2.4s infinite}
+  .copy.done{background:linear-gradient(135deg,#16a34a,var(--ok));box-shadow:0 10px 30px rgba(34,197,94,.4);animation:none}
+  .copy.done::after{display:none}
+  @keyframes pulse{0%,100%{box-shadow:0 10px 30px rgba(168,85,247,.45)}50%{box-shadow:0 10px 44px rgba(232,121,249,.75)}}
+  @keyframes sweep{0%{left:-60%}60%,100%{left:130%}}
+  .sub{text-align:center;color:var(--muted);font-size:13px;margin:10px 0 0}
+
+  .steps{list-style:none;margin:22px 0 0;padding:0;display:grid;gap:10px}
+  .steps li{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:14px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.07)}
+  .steps b{color:#fff}
+  .num{flex:none;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:14px;
+    background:linear-gradient(135deg,var(--violet),var(--pink));color:#fff}
+
+  .qrwrap{margin:24px auto 0;width:230px;padding:3px;border-radius:22px;
+    background:conic-gradient(from var(--a,0deg),var(--violet),var(--pink),var(--lilac),var(--violet));animation:spin 6s linear infinite}
+  @property --a{syntax:"<angle>";initial-value:0deg;inherits:false}
+  @keyframes spin{to{--a:360deg}}
+  .qr{background:#fff;border-radius:19px;padding:12px}
+  .qr svg{display:block;width:100%;height:auto}
+  .hint{text-align:center;color:var(--muted);font-size:13px;margin:10px 0 0}
+
+  details{margin-top:18px;font-size:13px;color:var(--muted)}
+  summary{cursor:pointer}
+  details code{display:block;word-break:break-all;background:rgba(0,0,0,.3);padding:10px;border-radius:10px;margin-top:8px;color:var(--ink);user-select:all;font-size:12px}
+  footer{text-align:center;color:var(--muted);font-size:12px;margin-top:22px;opacity:.7}
+
+  /* toast + confete */
+  .toast{position:fixed;left:50%;bottom:28px;z-index:30;transform:translate(-50%,120px);padding:12px 18px;border-radius:14px;
+    background:#fff;color:#2a0d5c;font-weight:700;box-shadow:0 12px 40px rgba(0,0,0,.35);transition:transform .45s cubic-bezier(.2,.9,.3,1.3);max-width:calc(100% - 32px);text-align:center}
+  .toast.show{transform:translate(-50%,0)}
+  .confetti{position:fixed;z-index:25;width:8px;height:12px;border-radius:2px;pointer-events:none}
+
+  @media (prefers-reduced-motion: reduce){
+    *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;animation-delay:0s!important;transition:none!important}
+    .intro{display:none}
+  }
+</style>
+</head>
+<body>
+  <div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div>
+  <div class="stars" id="stars"></div>
+
+  <div class="intro" aria-hidden="true"><div><div class="logo">TWIN MARK</div><div class="bar"></div></div></div>
+
+  <main>
+    <header class="in d1">
+      <h1 class="brand">TWIN MARK</h1>
+      <div class="tag">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M12 3l9 9-9 9-9-9z"/><path d="M8.5 12L12 8.5 15.5 12 12 15.5z"/></svg>
+        Pagamento via Pix · sem taxa
+      </div>
+    </header>
+
+    <section class="card">
+      <div class="in d2">
+        <button class="copy" id="copy">Copiar código Pix</button>
+        <p class="sub">Você escolhe o valor no seu banco</p>
+      </div>
+
+      <ol class="steps in d3">
+        <li><span class="num">1</span><span>Toque em <b>Copiar código Pix</b></span></li>
+        <li><span class="num">2</span><span>Abra o app do <b>seu banco</b></span></li>
+        <li><span class="num">3</span><span>Vá em <b>Pix → Pix Copia e Cola</b></span></li>
+        <li><span class="num">4</span><span>Cole, digite o <b>valor</b> e confirme</span></li>
+      </ol>
+
+      <div class="in d4">
+        <div class="qrwrap"><div class="qr" aria-label="QR Code Pix"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 53 53" shape-rendering="crispEdges"><path stroke="#000" d="M2 2.5h7m6 0h1m2 0h2m6 0h6m2 0h2m2 0h2m2 0h1m1 0h7m-49 1h1m5 0h1m6 0h1m5 0h4m1 0h1m3 0h1m1 0h3m1 0h3m1 0h3m1 0h1m5 0h1m-49 1h1m1 0h3m1 0h1m1 0h1m1 0h1m1 0h4m1 0h5m2 0h1m5 0h1m5 0h1m2 0h2m1 0h1m1 0h3m1 0h1m-49 1h1m1 0h3m1 0h1m1 0h1m2 0h4m6 0h1m1 0h1m2 0h1m4 0h1m1 0h4m2 0h1m2 0h1m1 0h3m1 0h1m-49 1h1m1 0h3m1 0h1m1 0h2m4 0h3m1 0h11m1 0h4m3 0h1m4 0h1m1 0h3m1 0h1m-49 1h1m5 0h1m1 0h2m1 0h5m1 0h1m2 0h3m3 0h2m6 0h2m1 0h2m3 0h1m5 0h1m-49 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-41 1h2m2 0h1m1 0h2m1 0h4m1 0h1m3 0h1m1 0h1m1 0h4m1 0h1m3 0h1m-40 1h1m1 0h5m5 0h2m1 0h2m2 0h1m2 0h6m2 0h1m2 0h2m1 0h1m2 0h2m1 0h5m-45 1h3m2 0h3m2 0h2m3 0h3m2 0h1m2 0h1m4 0h1m2 0h1m1 0h2m2 0h1m2 0h1m2 0h1m1 0h1m-47 1h1m1 0h1m1 0h4m1 0h2m3 0h1m2 0h3m1 0h2m2 0h4m4 0h8m3 0h2m1 0h1m-48 1h5m1 0h4m1 0h5m1 0h2m1 0h1m2 0h1m1 0h4m1 0h2m2 0h1m3 0h2m1 0h1m1 0h2m-45 1h1m1 0h1m2 0h3m2 0h4m2 0h3m1 0h4m4 0h1m1 0h1m1 0h1m2 0h1m2 0h4m3 0h3m-48 1h1m2 0h2m1 0h1m1 0h1m3 0h1m1 0h2m4 0h1m2 0h1m2 0h4m1 0h1m2 0h1m1 0h1m1 0h1m2 0h2m3 0h1m-46 1h1m1 0h1m1 0h3m2 0h1m1 0h2m1 0h2m1 0h1m3 0h4m1 0h1m1 0h1m5 0h1m4 0h1m3 0h2m1 0h1m-49 1h2m1 0h1m1 0h1m2 0h3m1 0h2m2 0h3m2 0h1m1 0h1m6 0h1m4 0h1m2 0h1m1 0h1m2 0h3m2 0h1m-43 1h3m1 0h3m1 0h2m1 0h2m5 0h1m2 0h1m1 0h2m3 0h1m1 0h1m1 0h1m1 0h3m3 0h1m1 0h1m-49 1h1m1 0h4m1 0h1m1 0h2m4 0h1m1 0h3m1 0h2m1 0h2m4 0h1m5 0h1m2 0h1m2 0h2m1 0h1m1 0h1m-46 1h1m2 0h3m5 0h3m3 0h1m7 0h1m1 0h2m2 0h1m2 0h1m1 0h2m1 0h1m2 0h2m2 0h1m-49 1h2m1 0h2m2 0h2m1 0h1m2 0h2m1 0h4m3 0h1m4 0h2m1 0h1m1 0h1m2 0h1m2 0h1m2 0h4m1 0h2m-49 1h1m1 0h1m1 0h3m1 0h1m1 0h1m3 0h1m1 0h5m1 0h4m1 0h1m3 0h1m1 0h1m1 0h3m2 0h1m1 0h1m3 0h3m-48 1h4m2 0h3m3 0h4m4 0h1m7 0h2m2 0h1m1 0h2m2 0h1m2 0h1m2 0h3m-46 1h1m1 0h7m4 0h1m3 0h1m2 0h6m4 0h1m1 0h1m2 0h8m3 0h1m-48 1h1m1 0h2m3 0h2m3 0h1m1 0h5m1 0h2m3 0h1m1 0h6m1 0h1m3 0h2m3 0h2m-45 1h2m1 0h1m1 0h1m1 0h1m2 0h1m2 0h1m4 0h4m1 0h1m1 0h2m1 0h2m2 0h1m2 0h1m2 0h2m1 0h1m1 0h1m1 0h1m1 0h1m-49 1h3m1 0h1m3 0h6m3 0h2m3 0h1m3 0h1m1 0h1m1 0h1m2 0h1m1 0h2m2 0h2m3 0h1m2 0h1m-48 1h3m1 0h8m3 0h5m1 0h7m1 0h1m4 0h1m2 0h10m1 0h1m-47 1h1m1 0h1m3 0h3m1 0h2m1 0h4m2 0h1m1 0h1m1 0h1m1 0h3m2 0h2m1 0h1m1 0h2m2 0h1m3 0h1m2 0h1m-48 1h1m1 0h1m2 0h1m1 0h3m1 0h2m2 0h1m4 0h1m1 0h2m2 0h1m3 0h1m1 0h2m1 0h2m1 0h6m1 0h3m-49 1h3m1 0h1m2 0h2m1 0h4m1 0h1m2 0h4m2 0h5m1 0h1m10 0h2m2 0h1m1 0h1m-48 1h1m1 0h1m1 0h3m2 0h6m2 0h2m1 0h6m3 0h1m1 0h1m1 0h1m1 0h2m1 0h2m2 0h5m1 0h1m-48 1h2m1 0h1m2 0h3m4 0h2m1 0h1m1 0h2m3 0h1m1 0h2m1 0h1m5 0h1m2 0h4m1 0h1m1 0h1m-46 1h1m1 0h6m1 0h2m1 0h1m1 0h4m4 0h4m2 0h1m7 0h1m1 0h2m2 0h3m1 0h3m-49 1h1m1 0h1m1 0h1m5 0h5m1 0h1m1 0h2m3 0h2m1 0h4m1 0h1m1 0h1m1 0h1m3 0h1m2 0h1m2 0h1m2 0h1m-44 1h3m2 0h2m1 0h2m1 0h1m4 0h2m5 0h1m1 0h1m1 0h1m1 0h1m1 0h5m1 0h1m2 0h1m1 0h2m-49 1h2m2 0h2m2 0h4m2 0h1m1 0h1m2 0h2m3 0h3m1 0h3m2 0h1m2 0h1m4 0h1m3 0h1m-46 1h1m2 0h2m1 0h4m5 0h1m1 0h1m1 0h3m1 0h1m1 0h3m1 0h1m1 0h1m1 0h1m1 0h3m1 0h1m2 0h3m1 0h1m1 0h1m-49 1h3m2 0h1m4 0h1m1 0h3m1 0h3m2 0h1m2 0h4m1 0h5m2 0h1m3 0h1m1 0h1m2 0h1m1 0h1m-47 1h1m3 0h3m1 0h2m1 0h1m1 0h2m1 0h2m1 0h1m2 0h3m1 0h1m6 0h1m2 0h4m1 0h1m5 0h1m-48 1h3m3 0h4m1 0h4m2 0h1m2 0h5m2 0h1m1 0h3m2 0h1m5 0h1m1 0h1m1 0h1m1 0h2m-49 1h3m3 0h1m1 0h1m1 0h2m1 0h1m1 0h2m1 0h10m1 0h1m3 0h1m2 0h2m1 0h6m1 0h1m-39 1h3m3 0h4m4 0h1m3 0h2m2 0h1m2 0h1m1 0h1m4 0h1m3 0h4m-48 1h7m3 0h1m4 0h3m3 0h2m1 0h1m1 0h2m1 0h1m4 0h7m1 0h1m1 0h1m3 0h1m-49 1h1m5 0h1m1 0h2m2 0h1m2 0h1m1 0h2m2 0h2m3 0h1m1 0h8m3 0h2m3 0h2m1 0h2m-49 1h1m1 0h3m1 0h1m1 0h1m7 0h2m1 0h1m2 0h5m9 0h1m2 0h8m1 0h1m-49 1h1m1 0h3m1 0h1m1 0h1m1 0h2m2 0h1m1 0h1m8 0h2m1 0h1m1 0h2m5 0h1m2 0h1m2 0h3m2 0h1m-49 1h1m1 0h3m1 0h1m1 0h1m1 0h4m3 0h3m1 0h1m2 0h1m1 0h1m1 0h2m3 0h1m2 0h1m2 0h1m1 0h2m2 0h1m-46 1h1m5 0h1m3 0h1m1 0h5m8 0h2m3 0h4m1 0h1m1 0h1m1 0h1m2 0h1m1 0h2m2 0h1m-49 1h7m1 0h5m1 0h4m6 0h1m2 0h1m1 0h2m3 0h1m1 0h1m1 0h2m6 0h3"/></svg></div></div>
+        <p class="hint">Prefere escanear? Use o leitor de QR do app do banco.</p>
+      </div>
+
+      <details class="in d5">
+        <summary>Não copiou? Copie manualmente</summary>
+        <code id="code">00020101021126360014br.gov.bcb.pix0114691499060001795204000053039865802BR592269 1 9 M M HINDRICHSON6012PORTO ALEGRE62070503***63047E39</code>
+      </details>
+    </section>
+
+    <footer class="in d5">Obrigado pela preferência 💜</footer>
+  </main>
+
+  <div class="toast" id="toast">✓ Código copiado! Agora abra o seu banco</div>
+
+<script>
+  // estrelinhas
+  const st=document.getElementById('stars');
+  for(let i=0;i<40;i++){const s=document.createElement('i');s.style.left=Math.random()*100+'%';s.style.top=Math.random()*100+'%';s.style.animationDelay=(Math.random()*4)+'s';s.style.animationDuration=(3+Math.random()*3)+'s';st.appendChild(s)}
+
+  const code=document.getElementById('code').textContent.trim();
+  const btn=document.getElementById('copy'), toast=document.getElementById('toast');
+  const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  function fallbackCopy(){
+    const t=document.createElement('textarea');t.value=code;t.setAttribute('readonly','');
+    t.style.position='fixed';t.style.opacity='0';document.body.appendChild(t);
+    t.select();t.setSelectionRange(0,code.length);
+    let ok=false;try{ok=document.execCommand('copy')}catch(e){}
+    document.body.removeChild(t);return ok;
+  }
+  function confetti(){
+    if(reduce)return;
+    const r=btn.getBoundingClientRect(), colors=['#8b5cf6','#a855f7','#e879f9','#d8b4fe','#fff'];
+    for(let i=0;i<36;i++){
+      const c=document.createElement('div');c.className='confetti';
+      c.style.background=colors[i%colors.length];
+      c.style.left=(r.left+r.width/2)+'px';c.style.top=(r.top+r.height/2)+'px';
+      document.body.appendChild(c);
+      const ang=Math.random()*Math.PI*2, dist=80+Math.random()*140;
+      c.animate([{transform:'translate(0,0) rotate(0)',opacity:1},
+        {transform:`translate(${Math.cos(ang)*dist}px,${Math.sin(ang)*dist+120}px) rotate(${Math.random()*720}deg)`,opacity:0}],
+        {duration:900+Math.random()*500,easing:'cubic-bezier(.2,.8,.3,1)'}).onfinish=()=>c.remove();
+    }
+  }
+  btn.addEventListener('click',async()=>{
+    let ok=false;
+    try{await navigator.clipboard.writeText(code);ok=true}catch(e){ok=fallbackCopy()}
+    if(ok){
+      btn.textContent='✓ Copiado!';btn.classList.add('done');confetti();
+      if(navigator.vibrate)navigator.vibrate(40);
+      toast.classList.add('show');setTimeout(()=>toast.classList.remove('show'),3200);
+    }else{document.querySelector('details').open=true;btn.textContent='Copie o código abaixo'}
+  });
+</script>
+</body>
+</html>
